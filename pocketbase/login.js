@@ -1,4 +1,4 @@
-const pb = new PocketBase("http://192.168.0.158:8090");
+
 
 // LOGIN
 async function login(event) {
