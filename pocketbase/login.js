@@ -33,13 +33,15 @@
         } else {
           const pbInstance =
             window.pb ||
-            (window.PocketBase
-              ? new PocketBase(API?.baseURL || window.location.origin)
-              : null);
+            (window.PocketBase ? new PocketBase(POCKETBASE_URL) : null);
+
           if (pbInstance) {
-            await pbInstance
-              .collection("users")
-              .authWithOAuth2({ provider: "google" });
+            await pbInstance.collection("users").authWithOAuth2({
+              provider: "google",
+              createData: {
+                emailVisibility: true,
+              },
+            });
           } else {
             throw new Error(
               "Não foi possível inicializar a autenticação do PocketBase.",
