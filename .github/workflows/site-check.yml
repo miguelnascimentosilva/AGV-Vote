@@ -1,0 +1,28 @@
+name: Site Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in pocketbase/*.js scripts/*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+      - name: Validate JSON and webmanifest
+        run: |
+          for file in documentation/dados-de-exemplo/*.json assets/site.webmanifest; do
+            echo "Validating $file"
+            jq empty "$file"
+          done
